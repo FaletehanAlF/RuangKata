@@ -16,4 +16,8 @@ class AppColors {
 
   static const Color error = Color(0xFFD32F2F);
   static const Color success = Color(0xFF388E3C);
+
+  // Warna khusus halaman auth (mengikuti referensi desain)
+  static const Color authBackground = Color(0xFF6C5CE7);
+  static const Color authAccent = Color(0xFFFDCB6E);
 }
