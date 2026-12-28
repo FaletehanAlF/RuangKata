@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/theme/app_colors.dart';
-import '../models/profile_model.dart';
-import '../providers/auth_provider.dart';
-import '../providers/profile_provider.dart';
-import 'auth/login_screen.dart';
+
+import '../../core/theme/app_colors.dart';
+import '../../models/profile_model.dart';
+import '../../providers/auth_provider.dart';
+import '../../providers/profile_provider.dart';
+import '../auth/login_screen.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -18,7 +19,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _bioController = TextEditingController();
-  bool _isLoading = false;
   bool _isSaving = false;
 
   @override

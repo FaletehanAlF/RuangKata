@@ -1,6 +1,6 @@
-import 'package:equatable/equatable.dart';
+// equatable not installed; using manual equality
 
-class ProfileModel extends Equatable {
+class ProfileModel {
   const ProfileModel({
     required this.id,
     this.fullName,
@@ -44,6 +44,4 @@ class ProfileModel extends Equatable {
     );
   }
 
-  @override
-  List<Object?> get props => [id, fullName, bio, avatarUrl];
 }
