@@ -8,6 +8,7 @@ import 'core/constants/app_constants.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/app_colors.dart';
 import 'screens/auth/login_screen.dart';
+import 'screens/splash/splash_screen.dart';
 import 'screens/auth/register_screen.dart';
 import 'screens/home/home_screen.dart';
 import 'screens/article/my_articles_screen.dart';
@@ -31,17 +32,19 @@ class MyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = GoRouter(
-      initialLocation: '/login',
+      initialLocation: '/',
       redirect: (context, state) {
         final user = Supabase.instance.client.auth.currentUser;
         final loggedIn = user != null;
         final loggingIn = state.matchedLocation == '/login' ||
-            state.matchedLocation == '/register';
+            state.matchedLocation == '/register' ||
+            state.matchedLocation == '/';
         if (!loggedIn && !loggingIn) return '/login';
         if (loggedIn && loggingIn) return '/home';
         return null;
       },
       routes: [
+        GoRoute(path: '/', builder: (_, _) => const SplashScreen()),
         GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
         GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
         ShellRoute(

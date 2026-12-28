@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -65,7 +66,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
               ),
-            ),
+            ).animate().fadeIn(duration: 500.ms).slideY(begin: -0.3, end: 0, duration: 500.ms, curve: Curves.easeOut),
             const SizedBox(height: 16),
             Expanded(
               child: Container(
